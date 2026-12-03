@@ -1,0 +1,5 @@
+.venv/
+data/raw/imagery/
+data/features/
+__pycache__/
+*.log
