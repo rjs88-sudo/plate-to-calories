@@ -7,7 +7,7 @@ an account.
 ## 1. Install
 
 ```bash
-git clone <this repo> && cd foodcal
+git clone https://github.com/rjs88-sudo/plate-to-calories.git && cd plate-to-calories
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
