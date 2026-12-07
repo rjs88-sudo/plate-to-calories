@@ -1,5 +1,10 @@
 .venv/
-data/raw/imagery/
-data/features/
 __pycache__/
 *.log
+logs/
+.DS_Store
+.gradio/
+# Large or re-creatable data: see SETUP.md for how to rebuild it
+data/raw/imagery/
+data/features/
+models/finetune_*.pt

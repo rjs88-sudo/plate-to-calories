@@ -1,0 +1,66 @@
+# Setup
+
+Tested on macOS 15 (Apple M2 Pro, 16 GB) with Python 3.12. The code picks the
+Apple GPU, then CUDA, then CPU automatically. Nothing here needs an API key or
+an account.
+
+## 1. Install
+
+```bash
+git clone <this repo> && cd foodcal
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## 2. Run the demo (no dataset needed)
+
+The trained heads are in the repo (`models/calorie_estimator.pt`). The first
+run downloads the pretrained backbones from Hugging Face (about 1.5 GB).
+
+```bash
+python src/app.py                           # web demo at http://127.0.0.1:7860
+python src/predict.py data/examples/<any>.png   # same model from the command line
+```
+
+## 3. Reproduce the results (optional, about 3 hours on the M2 Pro)
+
+```bash
+# Data: overhead photos + depth images for the paper's depth split (1.8 GB),
+# and the second-cafeteria photos used as an out-of-distribution test.
+python src/download.py
+python src/download.py --cafe2
+
+# Frozen features, once per backbone (5 to 25 minutes each).
+python src/extract_features.py --backbone dinov2-base --depth
+python src/extract_features.py --backbone dinov2-base --side 224
+for b in resnet50 clip-vit-b16 dinov2-small dinov2-large; do
+  python src/extract_features.py --backbone $b
+done
+
+# Experiments on frozen features (about 40 minutes on 8 CPU cores).
+python src/experiments.py quality depth backbones ablations tuning curve
+
+# Fine-tuning runs (20 to 40 minutes each on the Apple GPU).
+python src/finetune.py --name blocks4 --mode blocks --n-blocks 4
+python src/finetune.py --name blocks4_aug --mode blocks --n-blocks 4 --aug
+python src/finetune.py --name lora4_aug --mode lora --n-blocks 4 --aug
+
+# Final model, probes, figures and tables.
+python src/final.py
+python src/probe.py
+python src/analysis.py
+```
+
+Labels and the paper's train/test split lists are small and are included in
+`data/raw/metadata` and `data/raw/dish_ids`.
+
+## Notes
+
+- Three dishes in the split are missing from the dataset bucket and one depth
+  image is corrupt; the scripts skip them (3,261 dishes remain).
+- The Apple GPU is not bit-for-bit deterministic, so fine-tuning numbers can
+  move by a few tenths of a kcal between runs. Head training runs on the CPU
+  and is repeatable.
+- Set `PYTORCH_ENABLE_MPS_FALLBACK=1` if an operator is reported as missing on
+  an older macOS.
