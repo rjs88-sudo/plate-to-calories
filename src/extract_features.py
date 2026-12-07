@@ -12,7 +12,7 @@ stores what the depth experiment needs:
   * the per-image depth unit (median raw sensor value) used to rescale them
 
 AI attribution: this file was generated with Claude Code (Anthropic) and
-reviewed by the author. See ATTRIBUTION.md.
+reviewed by the authors. See ATTRIBUTION.md.
 
 Usage:
     python src/extract_features.py --backbone dinov2-base --depth

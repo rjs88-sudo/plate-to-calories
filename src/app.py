@@ -3,7 +3,7 @@ macronutrients with 90% ranges, a familiarity warning for photos unlike the
 training data, and an optional map of which regions drive the estimate.
 
 AI attribution: this file was generated with Claude Code (Anthropic) and
-reviewed by the author. See ATTRIBUTION.md.
+reviewed by the authors. See ATTRIBUTION.md.
 
 Usage: python src/app.py        (then open http://127.0.0.1:7860)
 """

@@ -14,7 +14,7 @@ Groups:
     curve       learning curve: test error vs fraction of training dishes
 
 AI attribution: this file was generated with Claude Code (Anthropic) and
-reviewed by the author. See ATTRIBUTION.md.
+reviewed by the authors. See ATTRIBUTION.md.
 
 Usage: python src/experiments.py depth backbones ablations tuning curve quality
 """

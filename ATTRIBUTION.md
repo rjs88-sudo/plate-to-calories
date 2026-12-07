@@ -1,5 +1,7 @@
 # Attribution
 
+Project by Reilly Snyder and Krisztian Meszaros (COMPSCI 372, Duke, Fall 2026).
+
 ## Dataset
 
 - **Nutrition5k** — Thames, Karpur, Norris, Xia, Panait, Weyand and Sim,
@@ -43,11 +45,11 @@ file-level attribution comment because the code in it was AI-generated.
 
 **What was generated.** All Python source in `src/`, the plotting code, the
 Gradio demo, and first drafts of `README.md`, `SETUP.md` and this file were
-written by Claude Code working from my instructions. It also ran the
-experiments on my laptop and produced the figures and `docs/results.md` from
+written by Claude Code working from our instructions. It also ran the
+experiments on a team member's laptop and produced the figures and `docs/results.md` from
 the saved result files.
 
-**What I decided.** The project choice (calories from a food photo on
+**What we decided.** The project choice (calories from a food photo on
 Nutrition5k, picked over an alternative text-classification project after an
 early feasibility run of both), the framing as "can a plain photo with a modern
 backbone match the paper's depth-sensor model", and the decision to go ahead

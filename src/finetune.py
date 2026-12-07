@@ -16,7 +16,7 @@ colour jitter. Random zoom / crop is left out on purpose because apparent
 size is the main portion cue.
 
 AI attribution: this file was generated with Claude Code (Anthropic) and
-reviewed by the author. See ATTRIBUTION.md.
+reviewed by the authors. See ATTRIBUTION.md.
 
 Usage: python src/finetune.py --mode blocks --n-blocks 4 --aug --name blocks4_aug
 """

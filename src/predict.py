@@ -2,7 +2,7 @@
 estimates with 90% ranges out.
 
 AI attribution: this file was generated with Claude Code (Anthropic) and
-reviewed by the author. See ATTRIBUTION.md.
+reviewed by the authors. See ATTRIBUTION.md.
 
 Usage: python src/predict.py path/to/photo.jpg
 """

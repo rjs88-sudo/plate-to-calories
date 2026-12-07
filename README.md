@@ -239,6 +239,15 @@ The shipped model (three backbones, fifteen heads) takes 0.54 s per photo on
 an Apple M2 Pro laptop GPU (95th percentile 0.57 s), or 2.4 photos per second
 in batches.
 
+## Individual Contributions
+
+<!-- TODO before submission: both partners fill this in with what each of you actually did. -->
+
+| Partner | Contributions |
+|---|---|
+| Reilly Snyder | _to be filled in_ |
+| Krisztian Meszaros | _to be filled in_ |
+
 ## Design decisions
 
 - **Frozen features first.** Features are computed once per backbone, after

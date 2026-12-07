@@ -3,7 +3,7 @@ tables in docs/results.md. Reads only files under models/runs (plus photos
 for the failure gallery), so it runs in a few seconds.
 
 AI attribution: this file was generated with Claude Code (Anthropic) and
-reviewed by the author. See ATTRIBUTION.md.
+reviewed by the authors. See ATTRIBUTION.md.
 
 Usage: python src/analysis.py
 """

@@ -13,7 +13,7 @@ Results go to models/runs/probe.json and docs/figures.
                 none of the training or test splits
 
 AI attribution: this file was generated with Claude Code (Anthropic) and
-reviewed by the author. See ATTRIBUTION.md.
+reviewed by the authors. See ATTRIBUTION.md.
 
 Usage: python src/probe.py
 """

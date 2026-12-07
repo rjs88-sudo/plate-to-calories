@@ -14,7 +14,7 @@ Steps
      looks unlike anything the model was trained on.
 
 AI attribution: this file was generated with Claude Code (Anthropic) and
-reviewed by the author. See ATTRIBUTION.md.
+reviewed by the authors. See ATTRIBUTION.md.
 
 Usage: python src/final.py --backbones dinov2-large dinov2-base clip-vit-b16 resnet50
 """

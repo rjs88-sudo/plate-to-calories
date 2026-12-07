@@ -2,7 +2,7 @@
 ingredient lists, and the fixed train / validation / test split.
 
 AI attribution: this file was generated with Claude Code (Anthropic) and
-reviewed by the author. See ATTRIBUTION.md.
+reviewed by the authors. See ATTRIBUTION.md.
 """
 from pathlib import Path
 

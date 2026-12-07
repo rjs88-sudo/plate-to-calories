@@ -2,7 +2,7 @@
 carbohydrate and protein, plus the training loop and metrics they share.
 
 AI attribution: this file was generated with Claude Code (Anthropic) and
-reviewed by the author. See ATTRIBUTION.md.
+reviewed by the authors. See ATTRIBUTION.md.
 """
 import numpy as np
 import torch

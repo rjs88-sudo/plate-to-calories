@@ -6,7 +6,7 @@ from the second cafeteria, which is in none of the paper's splits and is used
 here only as an out-of-distribution test.
 
 AI attribution: this file was generated with Claude Code (Anthropic) and
-reviewed by the author. See ATTRIBUTION.md.
+reviewed by the authors. See ATTRIBUTION.md.
 
 Usage: python src/download.py [--cafe2]
 """

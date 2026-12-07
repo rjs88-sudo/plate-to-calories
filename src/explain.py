@@ -7,7 +7,7 @@
     overlay         draw an occlusion map on top of the photo
 
 AI attribution: this file was generated with Claude Code (Anthropic) and
-reviewed by the author. See ATTRIBUTION.md.
+reviewed by the authors. See ATTRIBUTION.md.
 """
 import numpy as np
 from PIL import Image
