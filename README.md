@@ -157,6 +157,8 @@ weight decay and early stopping together change validation error by about
 learning rate, width, dropout and weight decay spans only 47.3 to 50.2 on
 validation. The head is not where the remaining error is.
 
+![Hyperparameter search](docs/figures/tuning.png)
+
 ![Learning curve](docs/figures/learning_curve.png)
 
 More plates still help: 68.6 kcal with 10% of the training plates, 53.6 with
@@ -196,9 +198,13 @@ ranges that hold the truth for 91.7% of test plates (target 90%) with a
 typical half-width of 91 kcal, against 123 kcal for a constant-width range
 with the same coverage (92.1%).
 
+![Range coverage](docs/figures/coverage.png)
+
 ### Where it fails
 
 ![Largest errors](docs/figures/worst_cases.png)
+
+![Typical errors](docs/figures/typical_cases.png)
 
 ![Error by ingredient](docs/figures/error_by_ingredient.png)
 
