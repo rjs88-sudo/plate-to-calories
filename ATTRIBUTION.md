@@ -58,8 +58,9 @@ after the estimated-depth idea came back with a null result.
 **Added after the main build.** After a review of the project against the
 rubric, Claude (Anthropic, claude.ai) generated, at Krisztian's request:
 `src/leak_check.py` (the check that the paper's test split is not leaking
-near-duplicates); the confidence-interval and leak-check sections of
-`src/analysis.py`; the `PLATE_DEVICE` CPU override in
+near-duplicates); the folder-to-CSV mode of `src/predict.py`; the
+confidence-interval and leak-check sections of `src/analysis.py`; the
+`PLATE_DEVICE` CPU override in
 `src/extract_features.py`; the removal of unused code from `src/heads.py` and
 `src/finetune.py`; and corrections to the headline comparison in the README
 and to the commands in `SETUP.md`. Krisztian reviewed each change before

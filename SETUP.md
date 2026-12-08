@@ -21,7 +21,13 @@ run downloads the pretrained backbones from Hugging Face (about 1.5 GB).
 ```bash
 python src/app.py                           # web demo at http://127.0.0.1:7860
 python src/predict.py data/examples/<any>.png   # same model from the command line
+python src/predict.py data/examples --csv predictions.csv   # every photo in a folder
 ```
+
+The CSV has one row per photo: each target's estimate with the low and high
+ends of its 90% range, the familiarity score, and whether the photo was
+flagged as unlike the training photos. Files that cannot be read as images are
+skipped with a message.
 
 If the app crashes on a Mac with `unrecognized selector sent to instance`, the
 installed PyTorch does not support that macOS version's Apple GPU. Run on the

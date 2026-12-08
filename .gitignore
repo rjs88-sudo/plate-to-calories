@@ -4,6 +4,7 @@ __pycache__/
 logs/
 .DS_Store
 .gradio/
+predictions.csv
 # Large or re-creatable data: see SETUP.md for how to rebuild it
 data/raw/imagery/
 data/features/

@@ -37,7 +37,10 @@ python src/app.py          # open http://127.0.0.1:7860 and upload a plate photo
 
 The trained model is in the repo, so this works without downloading the
 dataset (the first run fetches the pretrained backbones, about 1.5 GB). From
-the command line: `python src/predict.py data/examples/dish_1563221086.png`.
+the command line: `python src/predict.py data/examples/dish_1563221086.png`
+for one photo, or `python src/predict.py data/examples --csv predictions.csv`
+to estimate every photo in a folder and save the estimates and 90% ranges to a
+spreadsheet.
 Full instructions, including how to reproduce every number below, are in
 [SETUP.md](SETUP.md).
 
@@ -301,7 +304,7 @@ src/experiments.py       quality, depth, backbones, ablations, tuning, learning 
 src/finetune.py          backbone fine-tuning (last blocks or LoRA), augmentation
 src/final.py             5-fold ensembles, backbone selection, conformal ranges
 src/leak_check.py        near-duplicate check for the validation and test splits
-src/predict.py           inference class and command-line tool
+src/predict.py           inference class; command line for one photo or a folder to CSV
 src/explain.py           occlusion maps and the zoom counterfactual
 src/probe.py             timing, invariance, zoom, occlusion, second-cafeteria tests
 src/analysis.py          figures and docs/results.md
