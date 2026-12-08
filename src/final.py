@@ -16,7 +16,7 @@ Steps
 AI attribution: this file was generated with Claude Code (Anthropic) and
 reviewed by the authors. See ATTRIBUTION.md.
 
-Usage: python src/final.py --backbones dinov2-large dinov2-base clip-vit-b16 resnet50
+Usage: python src/final.py --backbones dinov2-large dinov2-base dinov2-small clip-vit-b16 resnet50
 """
 import argparse
 import json
@@ -64,7 +64,8 @@ def conformal(resid_scores, level=COVERAGE):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--backbones", nargs="+",
-                    default=["dinov2-large", "dinov2-base", "clip-vit-b16", "resnet50"])
+                    default=["dinov2-large", "dinov2-base", "dinov2-small", "clip-vit-b16",
+                             "resnet50"])
     ap.add_argument("--workers", type=int, default=5)
     args = ap.parse_args()
     kw = tuned_kwargs()

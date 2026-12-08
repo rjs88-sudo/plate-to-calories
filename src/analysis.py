@@ -235,6 +235,15 @@ def fig_coverage(final):
     save(fig, "coverage")
 
 
+def bootstrap_mae(pred, y, n_draws=5000, seed=0):
+    """95% bootstrap interval for test MAE, resampling test plates with replacement."""
+    rng = np.random.default_rng(seed)
+    err = np.abs(pred - y)
+    draws = rng.integers(0, len(err), (n_draws, len(err)))
+    means = err[draws].mean(1)
+    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+
+
 def table(header, rows):
     """Markdown table."""
     out = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
@@ -301,14 +310,20 @@ def main():
         fig_gallery(p, "typical_cases", np.argsort(np.abs(err - np.median(err))),
                     "Eight plates with a typical (median) error")
         md += ["## Final model, all five targets (test set)\n", table(
-            ["Target", "MAE", "MAE %", "RMSE", "R²", "Within 20%", "Paper photo-only MAE %",
-             "Paper depth (4th channel) MAE %"],
-            [(t, f"{m['mae']:.1f} {u}", f"{m['mae_pct']:.1f}%", f"{m['rmse']:.1f}",
+            ["Target", "MAE", "MAE 95% interval", "MAE %", "RMSE", "R²", "Within 20%",
+             "Paper photo-only MAE %", "Paper depth (4th channel) MAE %",
+             "Paper depth (volume scalar) MAE %"],
+            [(t, f"{m['mae']:.1f} {u}", "{:.1f} to {:.1f}".format(
+                  *bootstrap_mae(p["test"][:, j], p["y"][p["test_idx"], j])),
+              f"{m['mae_pct']:.1f}%", f"{m['rmse']:.1f}",
               f"{m['r2']:.3f}", f"{100 * m['within_20pct']:.0f}%",
               f"{PAPER_PCT['paper: photo only (video frames)'][j]}%",
-              f"{PAPER_PCT['paper: depth as 4th channel'][j]}%")
+              f"{PAPER_PCT['paper: depth as 4th channel'][j]}%",
+              f"{PAPER_PCT['paper: volume scalar'][j]}%")
              for j, (t, u) in enumerate(zip(TARGETS, UNITS))
-             for m in [final["test_metrics"][t]]]), ""]
+             for m in [final["test_metrics"][t]]]),
+            "", "The interval resamples the 507 test plates with replacement "
+            "(5,000 draws, `bootstrap_mae`).", ""]
         md += ["## Ensemble\n", table(
             ["Backbone", "One head (mean of 5)", "5-fold ensemble", "Out-of-fold MAE"],
             [(b, f"{r['single_head_test_mae']:.1f}", f"{r['five_fold_ensemble_test_mae']:.1f}",

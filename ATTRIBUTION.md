@@ -85,7 +85,9 @@ after the estimated-depth idea came back with a null result.
   machine started swapping), so fine-tuning runs use 224-pixel inputs and are
   compared against frozen features at the same 224 pixels.
 
-**How results were checked.** Numbers in the README are generated from the
-JSON files in `models/runs` by `src/analysis.py` rather than typed by hand,
-and `src/probe.py` re-predicts the whole test set from the raw photos through
-the saved model to confirm it matches the cached-feature evaluation.
+**How results were checked.** The figures and the tables in
+`docs/results.md` are generated from the JSON files in `models/runs` by
+`src/analysis.py`. The README itself is written by hand, and its numbers are
+copied from those tables. `src/probe.py` re-predicts the whole test set from the
+raw photos through the saved model to confirm it matches the cached-feature
+evaluation.

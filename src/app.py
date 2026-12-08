@@ -22,7 +22,7 @@ from predict import CalorieEstimator, prepare
 logging.basicConfig(filename=ROOT / "logs" / "app.log", level=logging.INFO,
                     format="%(asctime)s %(levelname)s %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
-log = logging.getLogger("foodcal")
+log = logging.getLogger("plate_to_calories")
 estimator = CalorieEstimator()
 CACHE, CACHE_SIZE = OrderedDict(), 64
 LABELS = {"calories": "Calories", "mass": "Weight", "fat": "Fat",

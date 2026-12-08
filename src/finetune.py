@@ -159,7 +159,7 @@ def main():
     ap.add_argument("--aug", action="store_true")
     ap.add_argument("--side", type=int, default=224,
                     help="input side in pixels; 224 keeps memory within a 16 GB laptop")
-    ap.add_argument("--epochs", type=int, default=8)
+    ap.add_argument("--epochs", type=int, default=10)
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--lr", type=float, default=None,
                     help="backbone learning rate (default 1e-5 blocks, 2e-4 lora)")
@@ -240,8 +240,6 @@ def main():
               "test": mae(best_pred, y, te).tolist(),
               "test_pct": pct(mae(best_pred, y, te), y, te).tolist(), "history": hist}
     (RUNS / f"finetune_{args.name}.json").write_text(json.dumps(result, indent=1))
-    np.savez_compressed(RUNS / f"finetune_{args.name}_preds.npz",
-                        ids=np.array(ids)[eval_idx], pred=best_pred[eval_idx])
     print("best epoch", best_ep, "val %.1f test %.1f" % (result["val"][0], result["test"][0]))
 
 

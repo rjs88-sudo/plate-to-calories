@@ -42,12 +42,13 @@ done
 python src/experiments.py quality depth backbones ablations tuning curve
 
 # Fine-tuning runs (20 to 40 minutes each on the Apple GPU).
-python src/finetune.py --name blocks4 --mode blocks --n-blocks 4
-python src/finetune.py --name blocks4_aug --mode blocks --n-blocks 4 --aug
-python src/finetune.py --name lora4_aug --mode lora --n-blocks 4 --aug
+python src/finetune.py --name blocks4 --mode blocks --n-blocks 4 --epochs 10
+python src/finetune.py --name blocks4_aug --mode blocks --n-blocks 4 --aug --epochs 10
+python src/finetune.py --name lora4_aug --mode lora --n-blocks 4 --aug --epochs 10
 
-# Final model, probes, figures and tables.
-python src/final.py
+# Final model, probes, figures and tables. final.py tries all five backbones
+# and keeps the combination with the lowest out-of-fold error.
+python src/final.py --backbones dinov2-large dinov2-base dinov2-small clip-vit-b16 resnet50
 python src/probe.py
 python src/analysis.py
 ```

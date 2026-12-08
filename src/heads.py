@@ -14,12 +14,11 @@ from data import TARGETS
 class Head(nn.Module):
     """MLP with a shared trunk and one output per target.
 
-    n_hidden_layers = 0 gives a linear probe. n_aux extra outputs are logits
-    for the optional ingredient-recognition auxiliary task.
+    n_hidden_layers = 0 gives a linear probe.
     """
 
     def __init__(self, d_in, n_out=len(TARGETS), d_hidden=512, n_hidden_layers=2,
-                 dropout=0.3, n_aux=0):
+                 dropout=0.3):
         super().__init__()
         layers, d = [], d_in
         for k in range(n_hidden_layers):
@@ -30,13 +29,9 @@ class Head(nn.Module):
             d = d_hidden
         self.trunk = nn.Sequential(*layers)
         self.out = nn.Linear(d, n_out)
-        self.aux = nn.Linear(d, n_aux) if n_aux else None
 
-    def forward(self, x, with_aux=False):
-        h = self.trunk(x)
-        if with_aux:
-            return self.out(h), self.aux(h)
-        return self.out(h)
+    def forward(self, x):
+        return self.out(self.trunk(x))
 
 
 def regression_loss(pred, target, kind):
@@ -58,7 +53,7 @@ def standardise(x, train_idx):
 
 def fit(x, y, tr, va, seed=0, cols=None, loss="l1", epochs=150, lr=1e-3, wd=1e-2,
         batch=64, d_hidden=512, n_hidden_layers=2, dropout=0.3,
-        early_stop=True, aux=None, aux_weight=0.0, return_model=False):
+        early_stop=True, return_model=False):
     """Train one head and return predictions for every row of x.
 
     x: standardised features (n, d). y: targets (n, 5). tr / va: row indices.
@@ -66,7 +61,6 @@ def fit(x, y, tr, va, seed=0, cols=None, loss="l1", epochs=150, lr=1e-3, wd=1e-2
     divided by their training mean so one loss weights them equally.
     early_stop: keep the epoch with the lowest validation MAE (on calories
     when calories are predicted), otherwise keep the last epoch.
-    aux: optional (n, k) 0/1 ingredient matrix trained with a BCE term.
     Returns a dict with 'pred' (n, len(cols)), 'history' (validation calorie
     MAE per epoch), 'train_loss' (per epoch) and 'best_epoch'.
     """
@@ -75,9 +69,7 @@ def fit(x, y, tr, va, seed=0, cols=None, loss="l1", epochs=150, lr=1e-3, wd=1e-2
     xt = torch.as_tensor(x)
     yt = torch.as_tensor(y[:, cols])
     scale = yt[tr].mean(0, keepdim=True)
-    at = torch.as_tensor(aux, dtype=torch.float32) if aux is not None else None
-    model = Head(x.shape[1], len(cols), d_hidden, n_hidden_layers, dropout,
-                 n_aux=at.shape[1] if at is not None else 0)
+    model = Head(x.shape[1], len(cols), d_hidden, n_hidden_layers, dropout)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=wd)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs)
     tr_t = torch.as_tensor(tr)
@@ -89,13 +81,7 @@ def fit(x, y, tr, va, seed=0, cols=None, loss="l1", epochs=150, lr=1e-3, wd=1e-2
         running = 0.0
         for k in range(0, len(perm), batch):
             b = perm[k:k + batch]
-            if at is not None:
-                out, logits = model(xt[b], with_aux=True)
-                l = regression_loss(out, yt[b] / scale, loss)
-                l = l + aux_weight * nn.functional.binary_cross_entropy_with_logits(
-                    logits, at[b])
-            else:
-                l = regression_loss(model(xt[b]), yt[b] / scale, loss)
+            l = regression_loss(model(xt[b]), yt[b] / scale, loss)
             opt.zero_grad()
             l.backward()
             opt.step()

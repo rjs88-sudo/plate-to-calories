@@ -57,7 +57,7 @@ def timing(est, imgs):
 
 
 def invariance(est, imgs):
-    """Spread of the calorie estimate over the 8 flips / quarter turns."""
+    """Spread of the calorie estimate over four views: as taken, two flips, half turn."""
     ops = [None, Image.FLIP_LEFT_RIGHT, Image.FLIP_TOP_BOTTOM, Image.ROTATE_180]
     spread, rel = [], []
     for im in imgs:
