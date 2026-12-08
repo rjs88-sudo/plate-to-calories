@@ -23,6 +23,14 @@ python src/app.py                           # web demo at http://127.0.0.1:7860
 python src/predict.py data/examples/<any>.png   # same model from the command line
 ```
 
+If the app crashes on a Mac with `unrecognized selector sent to instance`, the
+installed PyTorch does not support that macOS version's Apple GPU. Run on the
+CPU instead (a few seconds per photo):
+
+```bash
+PLATE_DEVICE=cpu python src/app.py
+```
+
 ## 3. Reproduce the results (optional, about 3 hours on the M2 Pro)
 
 ```bash

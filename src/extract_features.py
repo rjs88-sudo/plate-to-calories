@@ -21,6 +21,7 @@ Usage:
     python src/extract_features.py --backbone dinov2-base --cafe2
 """
 import argparse
+import os
 
 import numpy as np
 import torch
@@ -44,7 +45,9 @@ DEPTH_MODEL = "depth-anything/Depth-Anything-V2-Small-hf"
 
 
 def pick_device():
-    """Apple GPU, then CUDA, then CPU."""
+    """PLATE_DEVICE if set (for example cpu), otherwise Apple GPU, then CUDA, then CPU."""
+    if os.environ.get("PLATE_DEVICE"):
+        return os.environ["PLATE_DEVICE"]
     if torch.backends.mps.is_available():
         return "mps"
     return "cuda" if torch.cuda.is_available() else "cpu"
