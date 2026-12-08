@@ -55,6 +55,16 @@ early feasibility run of both), the framing as "can a plain photo with a modern
 backbone match the paper's depth-sensor model", and the decision to go ahead
 after the estimated-depth idea came back with a null result.
 
+**Added after the main build.** After a review of the project against the
+rubric, Claude (Anthropic, claude.ai) generated, at Krisztian's request:
+`src/leak_check.py` (the check that the paper's test split is not leaking
+near-duplicates); the confidence-interval and leak-check sections of
+`src/analysis.py`; the `PLATE_DEVICE` CPU override in
+`src/extract_features.py`; the removal of unused code from `src/heads.py` and
+`src/finetune.py`; and corrections to the headline comparison in the README
+and to the commands in `SETUP.md`. Krisztian reviewed each change before
+committing it.
+
 **What had to be debugged, fixed or reworked along the way.**
 
 - *Validation leak.* The first version held out a random 15% of training

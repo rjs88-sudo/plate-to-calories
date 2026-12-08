@@ -244,6 +244,25 @@ def bootstrap_mae(pred, y, n_draws=5000, seed=0):
     return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
 
 
+def leak_section(r):
+    """docs/results.md lines for models/runs/leak_check.json (src/leak_check.py)."""
+    rows = [(name, s["n_plates"], f"{100 * s['share_near_copy']:.1f}%",
+             f"{100 * s['share_session_shared']:.1f}%") for name, s in r["splits"].items()]
+    md = ["## Is the paper's test split leaky?\n", table(
+        ["Held-out set", "Plates", f"Within {r['near_seconds']} s of a training plate",
+         "Session shared with training"], rows), ""]
+    rows = []
+    for key, label in (("test_error_by_near_copy", "within two minutes of a training plate"),
+                       ("test_error_by_shared_session", "session shared with training")):
+        g = r[key]
+        rows.append((label, f"{g['yes']['mae']:.1f} (n={g['yes']['n_plates']})",
+                     f"{g['no']['mae']:.1f} (n={g['no']['n_plates']})",
+                     "{:.1f} to {:.1f}".format(*g["difference_95pct_interval"])))
+    md += [table(["Final-model test error, plates that are…", "Yes", "No",
+                  "Difference, 95% interval"], rows), ""]
+    return md
+
+
 def table(header, rows):
     """Markdown table."""
     out = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
@@ -270,6 +289,8 @@ def main():
         res = load(g)
         if res:
             md += [f"## {title}\n", group_table(res), ""]
+        if g == "quality" and load("leak_check"):
+            md += leak_section(load("leak_check"))
     if load("depth"):
         fig_group(load("depth"), "depth", "Estimated depth does not help; sensor depth helps "
                   "a little", lambda k: k == "photo only")

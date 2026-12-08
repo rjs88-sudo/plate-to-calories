@@ -58,6 +58,7 @@ python src/finetune.py --name lora4_aug --mode lora --n-blocks 4 --aug --epochs 
 # and keeps the combination with the lowest out-of-fold error.
 python src/final.py --backbones dinov2-large dinov2-base dinov2-small clip-vit-b16 resnet50
 python src/probe.py
+python src/leak_check.py    # seconds; needs only models/runs/final_preds.npz
 python src/analysis.py
 ```
 

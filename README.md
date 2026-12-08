@@ -105,7 +105,12 @@ rather than re-picked after seeing the test set.
    training plate. Validation error looked like 35.1 kcal while test error was
    50.8. Holding out whole capture sessions instead gives 48.0 against 50.9,
    so validation can be trusted for choosing models. Every result here uses
-   the session split (`src/data.py`).
+   the session split (`src/data.py`). The paper's own test split is far less
+   leaky: 18.7% of test plates were shot within two minutes of a training
+   plate, and the final model is no more accurate on them than on the rest
+   (42.6 against 43.7 kcal; the 95% interval on the difference, -13.3 to
+   11.1, is wide, but shows no sign that the headline number is flattered by
+   leakage). The check is `src/leak_check.py`.
 2. **A camera-height shortcut in the depth data.** The camera sat at two
    heights, and the plates photographed from each were different. The camera
    height by itself, one number with no food in it, gets 132.3 kcal against
@@ -295,6 +300,7 @@ src/heads.py             regression head, training loop, metrics
 src/experiments.py       quality, depth, backbones, ablations, tuning, learning curve
 src/finetune.py          backbone fine-tuning (last blocks or LoRA), augmentation
 src/final.py             5-fold ensembles, backbone selection, conformal ranges
+src/leak_check.py        near-duplicate check for the validation and test splits
 src/predict.py           inference class and command-line tool
 src/explain.py           occlusion maps and the zoom counterfactual
 src/probe.py             timing, invariance, zoom, occlusion, second-cafeteria tests
