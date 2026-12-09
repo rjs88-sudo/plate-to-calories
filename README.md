@@ -46,8 +46,8 @@ Full instructions, including how to reproduce every number below, are in
 
 ## Video Links
 
-- Demo video (3 to 5 minutes, no code): [videos/demo.mp4](videos/demo.mp4)
-- Technical walkthrough (5 to 10 minutes): [videos/walkthrough.mp4](videos/walkthrough.mp4)
+- Demo video (3 to 5 minutes, no code): [videos/demo.mp4](videos/plate_to_calories_demo.mp4)
+- Technical walkthrough (5 to 10 minutes): [videos/walkthrough.mp4](videos/technical_walkthrough.mp4)
 
 ## Evaluation
 
